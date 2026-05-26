@@ -1,0 +1,60 @@
+1. Khuyến nghị tổng thể
+
+    Công ty tài chính không nên chỉ chọn một công nghệ duy nhất cho toàn bộ hệ thống.
+
+    Nên áp dụng mô hình kết hợp:
+        Legacy Core Banking  -> SOAP
+        Microservices mới    -> REST
+
+2. Đề xuất cho Legacy Core Banking: dùng SOAP
+
+    Legacy core banking là hệ thống lõi, xử lý các nghiệp vụ quan trọng như tài khoản, số dư, chuyển khoản, sao kê và giao dịch tài chính.
+
+    Nên dùng SOAP vì:
+
+        SOAP có tính chuẩn hóa cao.
+        Có WSDL mô tả rõ request, response và operation.
+        Hỗ trợ tốt các chuẩn bảo mật như WS-Security.
+        Phù hợp với hệ thống enterprise cũ.
+        Đảm bảo tính ổn định khi tích hợp với các hệ thống legacy.
+
+3. Đề xuất cho Microservices mới: dùng REST
+
+    Microservices mới thường phục vụ web app, mobile app, API Gateway, hệ thống thông báo, ưu đãi, loyalty, quản lý người dùng.
+
+    Nên dùng REST vì:
+
+        REST nhẹ hơn SOAP.
+        Thường dùng JSON nên dễ xử lý trên web/mobile.
+        Dễ phát triển, dễ kiểm thử bằng Postman.
+        Phù hợp với kiến trúc microservices.
+        Dễ mở rộng và version API.
+
+4. Khái niệm cốt lõi
+
+    Web Service
+        Dịch vụ cho phép các hệ thống khác nhau giao tiếp với nhau qua mạng.
+
+    SOAP
+        Giao thức Web Service sử dụng XML để trao đổi dữ liệu, thường dùng trong hệ thống enterprise.
+
+    REST
+        Phong cách kiến trúc Web Service dùng HTTP method để thao tác với tài nguyên.
+
+    XML
+        Định dạng dữ liệu có cấu trúc, thường dùng trong SOAP.
+
+    JSON
+        Định dạng dữ liệu nhẹ, thường dùng trong REST API.
+
+    WSDL
+        Tài liệu mô tả SOAP service, gồm operation, request và response.
+
+    WS-Security
+        Chuẩn bảo mật của SOAP, hỗ trợ mã hóa, xác thực và chữ ký số.
+
+    API Gateway
+        Lớp trung gian nhận request từ client và điều phối đến các service phía sau.
+
+    Microservices
+        Kiến trúc chia hệ thống thành nhiều service nhỏ, mỗi service xử lý một nghiệp vụ riêng.

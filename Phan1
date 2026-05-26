@@ -1,0 +1,117 @@
+1. SOAP
+
+    SOAP là giao thức Web Service dựa nhiều trên XML, thường đi kèm WSDL để mô tả dịch vụ rõ ràng.
+
+    Ưu điểm của SOAP
+
+        Bảo mật mạnh
+
+            Nó phù hợp với môi trường tài chính, ngân hàng, nơi dữ liệu nhạy cảm và yêu cầu xác thực, mã hóa, chữ ký số rất cao.
+
+        Hợp đồng dịch vụ rõ ràng
+
+            SOAP sử dụng WSDL để mô tả service. Client biết chính xác request, response, kiểu dữ liệu và operation cần gọi.
+
+            Điều này phù hợp với hệ thống core banking vì nghiệp vụ cần chặt chẽ, ít thay đổi tùy tiện.
+
+        Độ tin cậy cao
+
+            SOAP hỗ trợ các tiêu chuẩn như transaction, reliable messaging, security policy. Đây là điểm mạnh khi xử lý giao dịch tài chính.
+
+        Phù hợp hệ thống legacy
+
+            Nhiều hệ thống ngân hàng cũ đã sử dụng SOAP, XML, ESB hoặc các nền tảng enterprise. Vì vậy dùng SOAP giúp giảm rủi ro khi tích hợp.
+
+
+    Nhược điểm của SOAP
+
+        Hiệu suất thấp hơn REST
+
+            SOAP dùng XML nên payload thường nặng hơn JSON. Việc parse XML cũng tốn tài nguyên hơn.
+
+        Phức tạp hơn
+
+            Việc cấu hình WSDL, XML schema, WS-Security, SOAP envelope khá phức tạp.
+
+        Khó phát triển nhanh
+
+            SOAP không linh hoạt bằng REST khi cần phát triển nhanh các API mới cho mobile/web.
+
+2. REST
+
+    REST là phong cách kiến trúc Web Service sử dụng HTTP method như GET, POST, PUT, DELETE và thường trả về JSON.
+
+    Ưu điểm của REST
+
+        Hiệu suất tốt
+
+            REST thường dùng JSON, dữ liệu gọn nhẹ hơn XML. Điều này giúp giảm băng thông và tăng tốc độ phản hồi.
+
+        Dễ phát triển và bảo trì
+
+            REST đơn giản, dễ hiểu, dễ test bằng Postman, curl hoặc trình duyệt.
+
+        Phù hợp microservices
+
+            REST rất phù hợp với kiến trúc microservices vì mỗi service có thể cung cấp API riêng, dễ triển khai, dễ mở rộng.
+
+        Dễ tích hợp frontend/mobile
+
+            Frontend web, mobile app, third-party app thường xử lý JSON rất tốt. Vì vậy REST phù hợp cho các hệ thống mới.
+
+        Linh hoạt khi phát triển tính năng mới
+
+    Nhược điểm của REST
+
+        Bảo mật phụ thuộc cách triển khai
+
+        Không chặt chẽ bằng SOAP
+
+            REST không bắt buộc có hợp đồng dịch vụ rõ như WSDL. Nếu không dùng OpenAPI/Swagger, client và server dễ hiểu sai format dữ liệu.
+
+        Không phù hợp tuyệt đối với giao dịch tài chính lõi phức tạp
+
+            Với nghiệp vụ yêu cầu transaction phức tạp, reliable messaging hoặc chữ ký số mức enterprise, SOAP thường an toàn hơn.
+
+
+1. Legacy Core Banking: nên dùng SOAP
+    Lý do
+
+    Core banking là hệ thống quan trọng, xử lý tiền và dữ liệu nhạy cảm. Vì vậy cần ưu tiên:
+        bảo mật cao
+        tính ổn định
+        hợp đồng dịch vụ rõ ràng
+        độ tin cậy trong giao dịch
+        khả năng tích hợp với hệ thống enterprise cũ
+
+        SOAP phù hợp hơn vì có WSDL, WS-Security và các chuẩn enterprise mạnh.
+
+    Ví dụ nghiệp vụ nên dùng SOAP
+        Kiểm tra số dư tài khoản
+        Chuyển khoản liên ngân hàng
+        Xác nhận giao dịch
+        Sao kê tài khoản
+        Đối soát giao dịch
+        Kết nối với hệ thống core cũ hoặc ESB
+
+2. Microservices mới: nên dùng REST
+    Lý do
+
+    Microservices mới cần tốc độ phát triển nhanh, dễ mở rộng và dễ tích hợp với nhiều client như web, mobile, đối tác bên ngoài.
+
+    REST phù hợp hơn vì:
+        nhẹ hơn
+        nhanh hơn
+        dễ dùng với JSON
+        dễ test
+        dễ versioning API
+        phù hợp cloud, container, API Gateway
+
+    Ví dụ nghiệp vụ nên dùng REST
+        Quản lý thông tin khách hàng
+        Hiển thị lịch sử giao dịch trên app
+        Quản lý thông báo
+        Quản lý sản phẩm tài chính
+        API cho mobile banking
+        API cho frontend web
+        Dịch vụ khuyến mãi, ưu đãi, loyalty
